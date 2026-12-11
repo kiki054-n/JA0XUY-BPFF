@@ -130,7 +130,9 @@ JA0XUY-BPFF/
 ├── compass/
 │   └── index.html        立体羅針盤：事象を立方体1個の中に置くアプリ（2026-11-10）
 ├── process-guide/
-│   └── index.html        TTT 汎用プロセスガイド：問題発見から解の到達まで6ステップ（2026-12-05）
+│   ├── index.html        TTT 汎用プロセスガイド：問題発見から解の到達まで6ステップ（2026-12-05）
+│   ├── README.md         ガイドの使い方：自分で使う・AI に解説させる（2026-12-11）
+│   └── qr/               ガイドのページと AI への指示文の QR コード
 ├── references/
 │   ├── equations.md      参照する方程式と出典
 │   └── first-principle-three-layers.html  参照：第一原理の三層と丸めるの四則演算（旧 index.html）
