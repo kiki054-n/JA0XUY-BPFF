@@ -1,8 +1,8 @@
 {
-  "title": "勝負の第一原理とノーサイド ― 戦争・核・法は永遠に完成しない（JA0XUY-BPFF, Toward a First Principle 第3巡その1）／The First Principle of Contest and No-Side: War, Nuclear Weapons, and the Never-Completed Law",
+  "title": "出発点の定理 ― 何もないところから3方向へ：UとMの誕生、中心、境界、回転（JA0XUY-BPFF, Toward a First Principle 第3巡その2）／The Origin Theorem: From Nothing to Three Directions — Birth of U and M, Center, Boundary, and Rotation",
   "upload_type": "publication",
   "publication_type": "workingpaper",
-  "description": "<p>勝負を最小の4要素（当事者・両立しない結果・判定基準・有限の資源）に分解し、終わりの原理としてノーサイドを導く作業仮説。ノーサイドに戻る3条件（終わりの承認・分かれる理由の消滅・サイドの一時性）で戦争・原爆の死者・米中ロ協議を診断し、「法は永遠に完成しない」を第一原理として提案する。悪用を防ぐ一線として「未完成であることは、無効であることではない」を置く。各国の見る位置を出典つきで並べる矛盾台帳（初版）を含む。</p><p>A working hypothesis decomposing contest into four minimal elements and deriving 'no-side' as its closing principle; applies three conditions for returning to no-side to wars, the atomic-bomb dead, and the 2026 US-China-Russia talks; proposes that law is never completed as a first principle, with the safeguard that incompleteness is not invalidity. Includes an initial sourced contradiction ledger.</p>",
+  "description": "<p>何もない状態（双極の0）から、有と無の双極 UM＝1、歪みによる中心点の決定、球か無限平面か決まらない境界、中心の真偽と境界の形がなす一つの双極に「わからない」を加えた3つの状態、まっすぐと曲線のどちらにも決まらない運動としての回転、第一原理（1＋1＋1＋1＝1）による空間1（歪み＋x＋y＋z）と空間エネルギー1（F・B・I）の誕生までを、一つの順番として整理した作業仮説。各項目を定義・帰結・未解決に分け、数学として確かめられる帰結（立体射影による球と平面の対応、接線と円の関係）を区別する。元の宇宙創成モデル7段階は書き換えず、改めた点と理由を改訂記録に残す。提唱者はこれを宇宙・生命・社会の出発点の定理と位置づける。</p><p>A working hypothesis that orders the origin from nothing (bipolar zero): the U–M bipole (UM = 1); a distortion that fixes a center; a boundary whose existence is fixed but whose form (sphere or infinite plane) is undetermined; three states (true, false, unknown) formed by the center–boundary bipole plus 'unknown'; rotation as the only motion that is neither straight nor curved alone; and, by the first principle 1+1+1+1 = 1, space 1 (distortion + x + y + z) and space energy 1 (F, B, I). Items are labelled as definition, consequence, or open question; mathematically checkable consequences (stereographic projection, tangent and circle) are marked. Revisions to the earlier seven-stage model are recorded without rewriting it.</p>",
   "creators": [
     {
       "name": "Kawakami, Naoyuki",
@@ -16,7 +16,20 @@
       "type": "Other"
     }
   ],
-  "keywords": ["first principle", "no-side", "contest", "war", "nuclear weapons", "rule of law", "ICC", "TTT", "BPFF", "ノーサイド", "第一原理"],
+  "keywords": [
+    "first principle",
+    "origin theorem",
+    "bipolar zero",
+    "UM=1",
+    "center and boundary",
+    "Riemann sphere",
+    "rotation",
+    "chirality",
+    "TTT",
+    "BPFF",
+    "出発点の定理",
+    "第一原理"
+  ],
   "license": "mit",
   "language": "jpn",
   "related_identifiers": [
@@ -28,6 +41,11 @@
     {
       "identifier": "https://github.com/kiki054-n/JA0XUY-BPFF",
       "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/kiki054-n/TTM",
+      "relation": "isReferencedBy",
       "scheme": "url"
     }
   ]

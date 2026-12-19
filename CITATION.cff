@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "このリポジトリを引用する場合は、以下の情報を使ってください。"
-title: "JA0XUY-BPFF: 勝負の第一原理とノーサイド ― 戦争・核・法は永遠に完成しない"
-version: "v0.6-no-side"
-date-released: 2026-11-22
+title: "JA0XUY-BPFF: 出発点の定理 ― 何もないところから3方向へ"
+version: "v0.7-origin-theorem"
+date-released: 2026-12-19
 authors:
   - family-names: "Kawakami"
     given-names: "Naoyuki"
@@ -12,8 +12,9 @@ license: MIT
 repository-code: "https://github.com/kiki054-n/JA0XUY-BPFF"
 keywords:
   - first principle
-  - no-side
-  - rule of law
-  - nuclear weapons
+  - origin theorem
+  - bipolar zero
+  - UM=1
+  - Riemann sphere
   - TTT
   - BPFF
