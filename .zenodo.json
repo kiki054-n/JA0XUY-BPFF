@@ -35,7 +35,7 @@
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.19704117",
-      "relation": "isContinuationOf",
+      "relation": "continues",
       "scheme": "doi"
     },
     {
