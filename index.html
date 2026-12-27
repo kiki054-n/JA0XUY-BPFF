@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JA0XUY-BPFF — 双極のFF</title>
+<title>この指とまれ — JA0XUY-BPFF 双極のFF</title>
+<meta name="description" content="質量を、質と量に分けて見る。立ち位置と視線、ここまでの真・偽・わからない、これからの問い。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
@@ -469,9 +470,39 @@ footer a:hover {
   .scroll-hint { animation: none; }
 }
 
+
+/* この指とまれ */
+.yubi { max-width: none; text-align: left; padding: calc(var(--space) * 1.5) var(--space) calc(var(--space) * 2); }
+.yubi-inner { max-width: calc(72rem - 2 * var(--space)); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: var(--space); align-items: center; }
+.yubi h1 { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; font-weight: 700; font-size: clamp(2.5rem, 1.2rem + 5vw, 5rem); letter-spacing: 0.02em; line-height: 1.25; background: none; -webkit-text-fill-color: currentColor; color: var(--ink); }
+.yubi-claim { font-size: var(--step-2); font-weight: 500; line-height: 1.5; margin-bottom: 1rem; }
+.yubi-claim .u { color: var(--accent-u); } .yubi-claim .m { color: var(--accent-m); }
+.yubi-sub { color: var(--ink-muted); max-width: 38em; margin-bottom: 1.75rem; }
+.yubi-go { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+.btn { background: var(--accent-u); color: var(--bg); font-weight: 700; text-decoration: none; padding: 0.7rem 1.5rem; border-radius: var(--radius); }
+.btn-sub, .join a { color: var(--accent-m); }
+.btn:focus-visible, .btn-sub:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.yubi-hand { width: 100%; max-height: 28rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space); }
+.stand, .look, .v { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.75rem; }
+.stand, .v-t { color: var(--accent-u); } .look, .v-q { color: var(--accent-m); } .v-f { color: #d98a8a; }
+.v { margin-top: 2rem; }
+.plain { padding-left: 1.3em; max-width: 46em; } .plain li { margin-bottom: 0.7rem; }
+.muted { color: var(--ink-muted); }
+.qs { padding: 0; list-style: none; counter-reset: q; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.75rem var(--space); }
+.qs li { counter-increment: q; position: relative; padding-left: 2.75rem; }
+.qs li::before { content: counter(q); position: absolute; left: 0; top: -0.1rem; font-family: "Orbitron", sans-serif; font-size: var(--step-2); line-height: 1.2; color: var(--accent-u); }
+.qs h3 { font-size: var(--step-0); font-weight: 700; margin-bottom: 0.35rem; } .qs p { color: var(--ink-muted); font-size: var(--step--1); }
+.join { margin-top: var(--space); padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 46em; }
+.join h3 { margin-bottom: 0.4rem; } .future { margin-top: 1.5rem; font-size: var(--step-1); font-weight: 500; }
+
 /* Mobile */
 @media (max-width: 640px) {
-  nav ul { gap: 1rem; }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  nav ul { flex-wrap: wrap; }
+  .yubi-inner { grid-template-columns: 1fr; }
+  .yubi-hand { max-height: 15rem; order: -1; }
+  nav ul { gap: 0.4rem 1rem; }
   .hero h1 { font-size: var(--step-3); }
   .hypothesis-table th, .hypothesis-table td { padding: 0.6rem; }
 }
@@ -495,6 +526,9 @@ footer a:hover {
     <a href="#" class="logo">JA0<span>XUY</span>-BPFF</a>
     <nav>
       <ul>
+        <li><a href="#stance">立ち位置</a></li>
+        <li><a href="#known">ここまで</a></li>
+        <li><a href="#questions">とまる問い</a></li>
         <li><a href="#symbols">記号</a></li>
         <li><a href="#hypotheses">仮説</a></li>
         <li><a href="#prophecy">予言</a></li>
@@ -506,12 +540,103 @@ footer a:hover {
 </header>
 
 <main>
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-badge">JA0 — 信越、日本の真ん中の地</div>
-      <h1>UM = 1</h1>
-      <p class="hero-sub">有と無の双極（XY=1）と宇宙定数の記録<br>TTT 作業仮説の双極 F-F リポジトリ</p>
+  <section class="hero yubi">
+    <div class="yubi-inner">
+      <div class="yubi-text">
+        <div class="hero-badge">JA0 — 信越、日本の真ん中の地</div>
+        <h1>この指とまれ</h1>
+        <p class="yubi-claim">質量を、<b class="u">質</b>と<b class="m">量</b>に分けて見る。</p>
+        <p class="yubi-sub">m は質量。F＝ma は重さ。同じように見ていた二つを分け、さらに質量の中を、数える「質」と、そこに貯まる「量」に分ける。ここから見直す。</p>
+        <p class="yubi-go"><a class="btn" href="#questions">とまる問いを選ぶ</a><a class="btn-sub" href="#stance">立ち位置と視線を読む</a></p>
+      </div>
+      <svg class="yubi-hand" viewBox="0 0 240 320" role="img" aria-label="空へ向けて一本立てた人差し指">
+        <g fill="var(--bg-elevated)" stroke="var(--accent-u)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M84 302 V262 C62 246 54 226 54 200 V172 H186 V214 C186 238 178 252 164 264 V302"/>
+          <rect x="153" y="150" width="33" height="64" rx="16"/>
+          <rect x="120" y="140" width="35" height="74" rx="17"/>
+          <rect x="87" y="136" width="35" height="78" rx="17"/>
+          <path d="M54 206 V46 A17.5 17.5 0 0 1 89 46 V176"/>
+          <path d="M60 236 C48 222 50 200 68 196 L118 188 C136 186 142 208 124 214 L96 222"/>
+        </g>
+        <path d="M63 44 A9 9 0 0 1 80 44 V54 H63 Z" fill="var(--accent-u)" opacity="0.35"/>
+        <g stroke="var(--accent-m)" stroke-width="3" stroke-linecap="round"><path d="M71 14 V4"/><path d="M42 24 L34 16"/><path d="M101 24 L109 16"/></g>
+      </svg>
+    </div>
+  </section>
 
+  <section id="stance">
+    <div class="section-header">
+      <h2><span class="section-number">01</span>立ち位置と視線</h2>
+      <p>どこに立ち、何を見るか。この二つを先に決めておく。</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3 class="stand">立ち位置 ― どこから見るか</h3>
+        <ul class="plain">
+          <li><b>空間の内側（U）に立つ。</b>測ることができるのは、内側からだけである。外側（M）からの見え方は、読み方として分けて書く。</li>
+          <li><b>測られた数値は、そのまま使う。</b>見直すのは数値ではなく、その数値が何を表しているかである。</li>
+          <li><b>真理を前提にしない。</b>真・偽・わからないを分け、外れた予想も消さずに残す。</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="look">視線 ― 何を見るか</h3>
+        <ul class="plain">
+          <li><b>質量と重さを分けて見る。</b>m は質量、F＝ma は重さ。</li>
+          <li><b>質量の中の、質と量を分けて見る。</b>質は要素の数（電子 500、陽子 1500、中性子 2000）。量は、質に貯められた力のエネルギー。</li>
+          <li><b>境界を、平面と見るか球と見るか。</b>UMNN = 1 は、この二つの見方の行き来を表す。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="known">
+    <div class="section-header">
+      <h2><span class="section-number">02</span>ここまで</h2>
+      <p>2026-12-28 までの川上真潔と Claude の対話で確かめたこと。「真」は、計算が合う、または言葉の定めとして食い違わない、という意味に限る。</p>
+    </div>
+    <h3 class="v v-t">真</h3>
+    <ul class="plain">
+      <li>重力の加速度が付いた ma は重さであり、質量 m とは別のものである。</li>
+      <li>水素4個からヘリウム1個になっても、質の数は 8000 のまま変わらない。</li>
+      <li>出るエネルギー 26.73 MeV は、マスの数で分けられる。4マスから2マスで 2.88、2マスから1マスで 23.85。</li>
+      <li>球面は、面の上の1点を中心に反転すると平面になり、もう一度反転すると元に戻る（NN = 1、幾何として）。</li>
+      <li>7立体（プラトン立体5つと双錐2つ）の格子線は、向きによって頂点に集まる力が変わる。ベクトルの総和は、どれも 0 である。</li>
+    </ul>
+    <h3 class="v v-f">偽（外れた予想）</h3>
+    <ul class="plain">
+      <li>つなぐ格子線1本にたまる量は、どの核でも同じである。</li>
+      <li>頂点に集まる力が大きいほど、1本にたまる量も大きい。</li>
+      <li>分裂すれば、いつもエネルギーが出る。出るのは重い核で、鉄やヘリウムを割るにはエネルギーが要る。</li>
+    </ul>
+    <h3 class="v v-q">わからない</h3>
+    <p class="muted">次の六つ。ここからが、これからの課題になる。</p>
+  </section>
+
+  <section id="questions">
+    <div class="section-header">
+      <h2><span class="section-number">03</span>とまる問い</h2>
+      <p>答えはまだない。一つ選んで、とまってほしい。</p>
+    </div>
+    <ol class="qs">
+      <li><h3>閉じると、なぜ深くたまるのか</h3><p>核子を頂点、つなぐ線を1組に1本と数えると、1本あたりの結合エネルギーは、重水素 2.22、三重水素 2.83、ヘリウム4 4.72 MeV と増える。なぜ増えるのか。</p></li>
+      <li><h3>四つで閉じると、なぜ五つ目がつながらないのか</h3><p>ヘリウム5 はすぐに壊れる。ベリリウム8 は、正四面体で閉じたヘリウム4 二つとほとんど同じ（差は 0.09 MeV）。</p></li>
+      <li><h3>押し込むエネルギーと、出るエネルギーはいくらか</h3><p>重水素2個がヘリウム1個になる時、差し引きで 23.85 MeV 出る。この二つを格子線から別々に出し、差が 23.85 になるか。</p></li>
+      <li><h3>結合角は、なぜそこで切り替わるのか</h3><p>質の立方根が 32 までの窒素・酸素は 105° 前後、39 からのリン・硫黄は 93° 前後。何が境目を決めるのか。</p></li>
+      <li><h3>質は、どんな時にエネルギーになるのか</h3><p>核融合では質の数は変わらない。一方、電子と陽電子が出会うと光になる。この違いを決める条件は何か。</p></li>
+      <li><h3>見直すと、何の値が変わるのか</h3><p>磁力やジャイロの慣性を向きも含めて見直した時、これまでと違う値になるものを一つ示せるか。</p></li>
+    </ol>
+    <div class="join">
+      <h3>とまり方</h3>
+      <p>計算を確かめる。合わない例を出す。別の見方を書く。どれでもよい。<a href="https://github.com/kiki054-n/JA0XUY-BPFF/issues">GitHub の Issues</a> に、問いの番号を付けて書いてほしい。「偽である」という答えも、一つの答えとして残す。</p>
+      <p class="future">君は何を未来に託すのか。</p>
+    </div>
+  </section>
+
+  <section id="um">
+    <div class="section-header">
+      <h2><span class="section-number">04</span>UM = 1</h2>
+      <p>有と無の双極（XY=1）と宇宙定数の記録<br>TTT 作業仮説の双極 F-F リポジトリ</p>
+    </div>
       <div class="dipole-wrap" aria-hidden="true">
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
           <!-- Background octahedron wireframe -->
@@ -549,18 +674,14 @@ footer a:hover {
           </defs>
         </svg>
       </div>
-
       <div class="eq-block">
         <span class="eq-main">UM = 1</span>　&middot;　log U + log M = 0　&middot;　XYZ&pi; = 1　&middot;　FBI&pi; = 1
       </div>
-
-      <div class="scroll-hint">&#x25BC; スクロールして詳細を見る</div>
-    </div>
   </section>
 
   <section id="symbols">
     <div class="section-header">
-      <h2><span class="section-number">01</span>記号と意味</h2>
+      <h2><span class="section-number">05</span>記号と意味</h2>
       <p>BPFF で用いる記号は、TTT の幾何学的語彙に基づく。ここでは双極と三軸の基本記号をまとめる。</p>
     </div>
     <div class="card-grid">
@@ -593,7 +714,7 @@ footer a:hover {
 
   <section id="hypotheses">
     <div class="section-header">
-      <h2><span class="section-number">02</span>作業仮説</h2>
+      <h2><span class="section-number">06</span>作業仮説</h2>
       <p>2026-11-05 時点の BPFF 仮説と、その後の追記（主なもの）。全体は <a href="https://github.com/kiki054-n/JA0XUY-BPFF/blob/main/hypotheses/bpff.md" style="color:var(--accent-m);">hypotheses/bpff.md</a> にある。すべて作業仮説であり、検証されるまでは正しいとは扱わない。</p>
     </div>
     <table class="hypothesis-table">
@@ -678,7 +799,7 @@ footer a:hover {
 
   <section id="prophecy">
     <div class="section-header">
-      <h2><span class="section-number">03</span>予言と未解決</h2>
+      <h2><span class="section-number">07</span>予言と未解決</h2>
       <p>検証できる予言と、まだ導けていない数を分けて記録する。予言が否定されれば仮説は改訂される。</p>
     </div>
     <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
@@ -705,7 +826,7 @@ footer a:hover {
 
   <section id="equations">
     <div class="section-header">
-      <h2><span class="section-number">04</span>参照方程式</h2>
+      <h2><span class="section-number">08</span>参照方程式</h2>
       <p>一般相対論・宇宙論の確立した方程式は出典を明記して参照する。TTT の記述は「どの項に何が対応するか」として書く。</p>
     </div>
     <div class="card-grid">
@@ -735,7 +856,7 @@ footer a:hover {
 
   <section id="process-guide">
     <div class="section-header">
-      <h2><span class="section-number">05</span>TTT 汎用プロセスガイド</h2>
+      <h2><span class="section-number">09</span>TTT 汎用プロセスガイド</h2>
       <p>問題発見から解の到達まで：誰でも使える6ステップ。3軸の定義・中心点 O・視点・解像度・対蹠点 P'・自然法則による検証。</p>
     </div>
     <div class="card-grid">
@@ -748,7 +869,7 @@ footer a:hover {
 
   <section id="structure">
     <div class="section-header">
-      <h2><span class="section-number">06</span>リポジトリ構成</h2>
+      <h2><span class="section-number">10</span>リポジトリ構成</h2>
       <p>仮説・検証・記録・エッセイを分離して管理する。各ファイルの役割を明確にし、改訂履歴を追跡可能にする。</p>
     </div>
     <div class="tree">
@@ -802,7 +923,7 @@ JA0XUY-BPFF/<br>
 
   <section id="principles">
     <div class="section-header">
-      <h2><span class="section-number">07</span>方針</h2>
+      <h2><span class="section-number">11</span>方針</h2>
       <p>このリポジトリが守る4つの基本方針。真理を前提にしない記録の姿勢を明示する。</p>
     </div>
     <div class="card-grid">
