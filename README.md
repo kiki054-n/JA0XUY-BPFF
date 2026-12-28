@@ -137,6 +137,7 @@ JA0XUY-BPFF/
 │   └── qr/               ガイドのページと AI への指示文の QR コード
 ├── references/
 │   ├── equations.md      参照する方程式と出典
+│   ├── question8-comparison.md  八つ目の問いと Popławski 2016 の比較
 │   └── first-principle-three-layers.html  参照：第一原理の三層と丸めるの四則演算（旧 index.html）
 ├── hypotheses/
 │   ├── bpff.md           作業仮説の本文と改訂履歴
