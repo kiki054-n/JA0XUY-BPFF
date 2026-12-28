@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>始まりを読み替える — いつを、どこから見ているのか</title>
+<meta name="description" content="終わりの中心が、始まりの中心。同じ 0 である。ビッグバンの創生を TTT から読み替える。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --bg-elevated: #111827;
+  --surface: #1f2937;
+  --ink: #e8e4df;
+  --ink-muted: #9ca3af;
+  --accent-u: #c9a227;
+  --accent-u-weak: color-mix(in oklab, var(--accent-u) 15%, var(--bg));
+  --accent-m: #4a90d9;
+  --accent-m-weak: color-mix(in oklab, var(--accent-m) 15%, var(--bg));
+  --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --step--1: clamp(0.875rem, 0.85rem + 0.2vw, 1rem);
+  --step-0: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  --step-2: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+  --step-3: clamp(2.5rem, 1.8rem + 2.4vw, 4rem);
+  --step-4: clamp(3.5rem, 2.5rem + 3.5vw, 6rem);
+  --space: clamp(1.5rem, 1rem + 2vw, 3rem);
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 32px -8px rgba(0,0,0,0.5);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.85;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* Background constellation */
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, var(--accent-u-weak) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, var(--accent-m-weak) 0%, transparent 55%);
+  opacity: 0.6;
+}
+
+.bg-stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--ink) 1px, transparent 1px),
+    radial-gradient(circle, var(--ink) 1px, transparent 1px);
+  background-size: 120px 120px, 200px 200px;
+  background-position: 0 0, 60px 80px;
+  opacity: 0.08;
+}
+
+/* Header */
+header {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--space) * 1.5) var(--space);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(10,14,26,0.95) 0%, rgba(10,14,26,0.7) 100%);
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  font-size: var(--step-1);
+  letter-spacing: 0.08em;
+  color: var(--accent-u);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent-m);
+}
+
+nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+nav a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: var(--step--1);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--ink);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--space) * 3) var(--space);
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+  margin-bottom: 1.5rem;
+  background: var(--bg-elevated);
+}
+
+.hero-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-u);
+  box-shadow: 0 0 8px var(--accent-u);
+}
+
+.hero h1 {
+  font-family: "Orbitron", sans-serif;
+  font-size: var(--step-4);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--accent-u) 0%, var(--ink) 50%, var(--accent-m) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: var(--step-1);
+  color: var(--ink-muted);
+  font-weight: 300;
+  max-width: 40ch;
+  margin: 0 auto 2rem;
+}
+
+/* Dipole visual */
+.dipole-wrap {
+  margin: 2.5rem auto;
+  width: min(280px, 70vw);
+  aspect-ratio: 1;
+  position: relative;
+}
+
+.dipole-wrap svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Scroll hint */
+.scroll-hint {
+  margin-top: 2rem;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* Sections */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  padding: calc(var(--space) * 2) var(--space);
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+section + section {
+  border-top: 1px solid var(--line);
+}
+
+.section-header {
+  margin-bottom: calc(var(--space) * 1.2);
+}
+
+.section-header h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: var(--step-2);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-number {
+  font-size: var(--step-0);
+  color: var(--accent-u);
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.section-header p {
+  color: var(--ink-muted);
+  font-size: var(--step-0);
+  max-width: 55ch;
+}
+
+/* Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--accent-u) 30%, var(--line));
+}
+
+.card h3 {
+  font-family: "Orbitron", sans-serif;
+  font-size: var(--step-1);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card h3 .symbol {
+  color: var(--accent-u);
+}
+
+.card h3 .symbol-m {
+  color: var(--accent-m);
+}
+
+.card p, .card dd {
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+  line-height: 1.75;
+}
+
+.card dt {
+  font-weight: 700;
+  font-size: var(--step-0);
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+}
+
+.card dd {
+  margin-left: 0;
+  margin-bottom: 1rem;
+}
+
+.card dd:last-child {
+  margin-bottom: 0;
+}
+
+/* Hypothesis table */
+.hypothesis-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  margin-top: 1rem;
+}
+
+.hypothesis-table th,
+.hypothesis-table td {
+  padding: 0.875rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.hypothesis-table th {
+  font-weight: 700;
+  color: var(--accent-u);
+  font-family: "Orbitron", sans-serif;
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  background: var(--bg-elevated);
+}
+
+.hypothesis-table tr:hover td {
+  background: color-mix(in oklab, var(--accent-u) 4%, transparent);
+}
+
+.hypothesis-table td:first-child {
+  font-weight: 700;
+  color: var(--accent-m);
+  white-space: nowrap;
+  font-family: "Orbitron", sans-serif;
+}
+
+/* Tag */
+.tag {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 0.15rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-left: 0.5rem;
+}
+
+.tag-adopted {
+  background: color-mix(in oklab, var(--accent-u) 20%, transparent);
+  color: var(--accent-u);
+  border: 1px solid var(--accent-u);
+}
+
+.tag-review {
+  background: color-mix(in oklab, var(--accent-m) 20%, transparent);
+  color: var(--accent-m);
+  border: 1px solid var(--accent-m);
+}
+
+/* Prophecy / unresolved lists */
+.prophecy-list, .unresolved-list {
+  list-style: none;
+  padding: 0;
+}
+
+.prophecy-list li, .unresolved-list li {
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--accent-u);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.unresolved-list li {
+  border-left-color: var(--accent-m);
+}
+
+.prophecy-list li::before {
+  content: "◆";
+  color: var(--accent-u);
+  margin-right: 0.6rem;
+}
+
+.unresolved-list li::before {
+  content: "◇";
+  color: var(--accent-m);
+  margin-right: 0.6rem;
+}
+
+/* Directory tree */
+.tree {
+  font-family: "Orbitron", monospace;
+  font-size: var(--step--1);
+  line-height: 2;
+  background: var(--bg-elevated);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.tree .dir {
+  color: var(--accent-u);
+}
+
+.tree .file {
+  color: var(--ink-muted);
+}
+
+.tree .comment {
+  color: #6b7280;
+  margin-left: 1.5rem;
+}
+
+/* Footer */
+footer {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--space) * 1.5) var(--space);
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+  background: var(--bg-elevated);
+}
+
+footer a {
+  color: var(--accent-m);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Equation block */
+.eq-block {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  text-align: center;
+  font-family: "Orbitron", serif;
+  font-size: var(--step-1);
+  letter-spacing: 0.04em;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.eq-block .eq-main {
+  color: var(--accent-u);
+  font-weight: 700;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-hint { animation: none; }
+}
+
+
+/* この指とまれ */
+.yubi { max-width: none; text-align: left; padding: calc(var(--space) * 1.5) var(--space) calc(var(--space) * 2); }
+.yubi-inner { max-width: calc(72rem - 2 * var(--space)); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: var(--space); align-items: center; }
+.yubi h1 { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; font-weight: 700; font-size: clamp(2.5rem, 1.2rem + 5vw, 5rem); letter-spacing: 0.02em; line-height: 1.25; background: none; -webkit-text-fill-color: currentColor; color: var(--ink); }
+.yubi-claim { font-size: var(--step-2); font-weight: 500; line-height: 1.5; margin-bottom: 1rem; }
+.yubi-claim .u { color: var(--accent-u); } .yubi-claim .m { color: var(--accent-m); }
+.yubi-sub { color: var(--ink-muted); max-width: 38em; margin-bottom: 1.75rem; }
+.yubi-go { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+.btn { background: var(--accent-u); color: var(--bg); font-weight: 700; text-decoration: none; padding: 0.7rem 1.5rem; border-radius: var(--radius); }
+.btn-sub, .join a { color: var(--accent-m); }
+.btn:focus-visible, .btn-sub:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.yubi-hand { width: 100%; max-height: 28rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space); }
+.stand, .look, .v { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.75rem; }
+.stand, .v-t { color: var(--accent-u); } .look, .v-q { color: var(--accent-m); } .v-f { color: #d98a8a; }
+.v { margin-top: 2rem; }
+.plain { padding-left: 1.3em; max-width: 46em; } .plain li { margin-bottom: 0.7rem; }
+.muted { color: var(--ink-muted); }
+.qs { padding: 0; list-style: none; counter-reset: q; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.75rem var(--space); }
+.qs li { counter-increment: q; position: relative; padding-left: 2.75rem; }
+.qs li::before { content: counter(q); position: absolute; left: 0; top: -0.1rem; font-family: "Orbitron", sans-serif; font-size: var(--step-2); line-height: 1.2; color: var(--accent-u); }
+.qs h3 { font-size: var(--step-0); font-weight: 700; margin-bottom: 0.35rem; } .qs p { color: var(--ink-muted); font-size: var(--step--1); }
+.join { margin-top: var(--space); padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 46em; }
+.join h3 { margin-bottom: 0.4rem; } .future { margin-top: 1.5rem; font-size: var(--step-1); font-weight: 500; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  nav ul { flex-wrap: wrap; }
+  .yubi-inner { grid-template-columns: 1fr; }
+  .yubi-hand { max-height: 15rem; order: -1; }
+  nav ul { gap: 0.4rem 1rem; }
+  .hero h1 { font-size: var(--step-3); }
+  .hypothesis-table th, .hypothesis-table td { padding: 0.6rem; }
+}
+
+/* Print */
+@media print {
+  body { background: #fff; color: #000; }
+  .bg-mesh, .bg-stars { display: none; }
+  .card, .tree, .eq-block { break-inside: avoid; }
+}
+@page { size: A4; margin: 18mm; }
+
+.lead { font-size: clamp(1.9rem, 1.2rem + 3vw, 3.4rem); font-weight: 700; line-height: 1.4; margin-bottom: 1.25rem; }
+.page { max-width: 56rem; } .page p { max-width: 44em; margin-bottom: 1rem; }
+.page h1 { font-size: var(--step-0); font-weight: 500; color: var(--accent-u); margin-bottom: 1rem; }
+.page h2 { font-size: var(--step-2); font-weight: 700; margin-bottom: 1rem; }
+.wrap { overflow-x: auto; } .hypothesis-table { margin-bottom: 1rem; }
+.old td:first-child { white-space: normal; font-family: inherit; font-weight: 500; }
+.flow { padding-left: 1.6em; max-width: 44em; } .flow li { margin-bottom: 0.8rem; } .flow li::marker { color: var(--accent-u); font-weight: 700; }
+.rule { border-left: 3px solid var(--accent-u); padding-left: 1rem; font-size: var(--step-1); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-stars" aria-hidden="true"></div>
+<header><div class="header-inner"><a href="../index.html" class="logo">JA0<span>XUY</span>-BPFF</a><nav><ul><li><a href="../index.html#stance">立ち位置</a></li><li><a href="../index.html#questions">とまる問い</a></li></ul></nav></div></header>
+<main>
+<section class="page">
+  <h1>始まりを読み替える</h1>
+  <p class="lead">終わりの中心が、始まりの中心。<br>同じ 0 である。</p>
+  <p>ビッグバンを、無からの始まりと見ない。前の宇宙のブラックホールの中心に集まった F が、向きを変えて外へ出た、その最初と見る。変わったのは時間ではなく、F の向きである。</p>
+  <p class="muted">作業仮説である。実際にそうだったかは、わからない。観測された数値は、そのまま使う。</p>
+</section>
+<section class="page">
+  <h2>いつを、どこから見ているのか</h2>
+  <p>始まりと途中と今で、宇宙の見え方は違う。内側（有、U）から見るか、外側（無、M）から見るかでも違う。</p>
+  <div class="wrap"><table class="hypothesis-table"><thead><tr><th>いつ</th><th>内側（U）から</th><th>無（M）から</th></tr></thead><tbody>
+    <tr><td>始まり</td><td>測れない</td><td>UM = 1</td></tr>
+    <tr><td>途中</td><td>その時点の値。変わっていく</td><td>UM = 1、w = −1</td></tr>
+    <tr><td>今</td><td>測定した値</td><td>UM = 1、w = −1</td></tr>
+  </tbody></table></div>
+  <p>w は、暗黒エネルギーの圧力と密度の比である。無から見れば UM = 1 は変わらないので −1 のまま、内側から見れば途中なので動く、と読む。</p>
+  <p class="rule">いつを、どこから見ているのか。それを言わない数字は、比べられない。</p>
+</section>
+<section class="page">
+  <h2>始まりから今まで</h2>
+  <ol class="flow">
+    <li><b>歪み。</b>終わりと同じ 0 で、有と無のつり合い UM = 1 に歪みが生まれ、F と −F が反対へ動き出す。</li>
+    <li><b>境界。</b>F が光速になるまでの軌跡が、F 自身を囲む箱になる。</li>
+    <li><b>増える。</b>箱を破った F が分かれ、粒子は 3 倍ずつ増える。箱のマスは 3 乗で増える。</li>
+    <li><b>詰まる。</b>粒子が 162 になると、125 のマスを超える。箱はまだ破れず、伸びる。</li>
+    <li><b>破れる。</b>テトラ O&pi;O が 125 になった時に箱が破れる。要素 2000 は、すべて拘束されれば中性子、1500 と 500 に分かれれば陽子と電子になる。</li>
+    <li><b>広がる。</b>外へ出た粒子が同じことを始める。空間の O&pi;O は今も増え続けている。</li>
+  </ol>
+</section>
+<section class="page">
+  <h2>箱の中の数</h2>
+  <p>箱が破れる前までの途中を、内側から見た数である。今の宇宙の値とは比べない。</p>
+  <div class="wrap"><table class="hypothesis-table"><thead><tr><th>段</th><th>粒子 OO&pi;O</th><th>マス</th><th>粒子 ÷ マス</th><th>要素</th></tr></thead><tbody><tr><td>2</td><td>6</td><td>8</td><td>0.75</td><td>24</td></tr><tr><td>3</td><td>18</td><td>27</td><td>0.67</td><td>72</td></tr><tr><td>4</td><td>54</td><td>64</td><td>0.84</td><td>216</td></tr><tr><td>5</td><td>162</td><td>125</td><td>1.30</td><td>648</td></tr><tr><td>6</td><td>486</td><td>216</td><td>2.25</td><td>1,944</td></tr></tbody></table></div>
+  <p class="muted">粒子 1 個を 4 要素と数える。段 6 の次に生まれる数は 343 で、3 倍にはならない。その理由は、わからない。</p>
+</section>
+<section class="page">
+  <h2>わからない</h2>
+  <ul class="plain">
+    <li><b>箱の中で上がった密度は、いつ下がり始めるのか。</b>観測された宇宙は、広がりながら密度が下がってきた。</li>
+    <li><b>質は、始まりの時に増えたのか。</b>星がつぶれたブラックホールの核子は約 10<sup>57</sup> 個、観測できる宇宙は約 10<sup>80</sup> 個で、23 桁違う。</li>
+    <li><b>今の w は、−1 ちょうどか。</b></li>
+    <li><b>宇宙背景放射の温度（約 2.7 K）、重水素の割合、光子と核子の数の比を、ここから出せるか。</b></li>
+  </ul>
+  <p style="margin-top:1.75rem"><a class="btn" href="../index.html#questions">とまる問いへ</a></p>
+</section>
+<section class="page">
+  <h2>前の稿から改めたこと</h2>
+  <p class="muted">前の稿「TTT Genesis Theory：宇宙創成の時間軸」を、2026-12-28 に書き直した。</p>
+  <div class="wrap"><table class="hypothesis-table old"><thead><tr><th>前の稿</th><th>今回</th><th>なぜ改めるか</th></tr></thead><tbody>
+    <tr><td>始まりは「無」の中の歪み</td><td>終わりの中心と同じ 0 での歪み</td><td>2026-12-26 の稿とつなげた</td></tr>
+    <tr><td>162 ÷ 125 で質量拘束が始まる</td><td>テトラ O&pi;O が 125 で箱が破れる</td><td>2026-12-27 に改めた</td></tr>
+    <tr><td>486 の後も 3 倍（1,458、4,374、13,122）</td><td>段 6 で止めた</td><td>次の発生数は 343 と改めた</td></tr>
+    <tr><td>バリオン率と暗黒物質の比が観測に近い</td><td>取り下げ</td><td>表の値は近くない。途中の値と今の値を比べてもいた</td></tr>
+    <tr><td>インフレーション、核合成の時期、バリオン非対称性を再現</td><td>取り下げ</td><td>3 倍で増えるのは粒子で、空間ではない。ほかの二つは導いていない</td></tr>
+    <tr><td>エネルギーは 1.5 倍ずつ増える</td><td>載せない</td><td>1.5 の根拠が示せていない</td></tr>
+    <tr><td>501 要素</td><td>500 要素</td><td>電子 500、陽子 1500 にそろえた</td></tr>
+  </tbody></table></div>
+  <p class="muted">記録：<a style="color:var(--accent-m)" href="https://github.com/kiki054-n/JA0XUY-BPFF/blob/main/logs/2026-12-28.md">logs/2026-12-28.md</a>　検算：<a style="color:var(--accent-m)" href="https://github.com/kiki054-n/JA0XUY-BPFF/blob/main/verify/bpff_reread_beginning.py">verify/bpff_reread_beginning.py</a></p>
+</section>
+</main>
+<footer><p>JA0XUY-BPFF — 双極のFF</p><p style="margin-top:0.5rem;">著者：川上真潔（Kawakami Naoyuki） / ORCID: <a href="https://orcid.org/0009-0009-2972-6511">0009-0009-2972-6511</a></p></footer>
+</body>
+</html>
