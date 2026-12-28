@@ -4,7 +4,7 @@
 確かめるのは計算だけで、TTT の N がこの膜にあたるかどうかは確かめていない。標準ライブラリだけで動く。
 """
 from cmath import cos, sin
-from math import isclose, pi, sqrt
+from math import acos, degrees, isclose, pi, sqrt
 
 ok = True
 
@@ -68,5 +68,20 @@ for xu, xm in ((5, 5), (5, 4), (5, 1), (10, .1)):
     check(f"N_U={xu} N_M={xm}：閉じて {c:.1%}、開いて最大 {b:.1%}", isclose(b, th, rel_tol=1e-4))
 rows = [(2 * 3 ** (s - 1), s ** 3) for s in range(1, 7)]
 check("粒子 2×3^(段−1) を段1に戻すと、1 マスに 2 粒子", rows[0] == (2, 1))
+
+# 4つの F を正四面体の4方向に置く
+F = [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]
+add = lambda *v: tuple(map(sum, zip(*v)))
+dot = lambda p, q: sum(a * b for a, b in zip(p, q))
+neg = lambda p: tuple(-a for a in p)
+check("4本の総和は 0", add(*F) == (0, 0, 0))
+check("1＋3：1本は残り3本の和と逆", all(add(*(g for g in F if g != f)) == neg(f) for f in F))
+axes = [add(F[0], F[i]) for i in (1, 2, 3)]
+check("2＋2：2本の和は残り2本の和と逆（3通り）",
+      all(add(*(F[j] for j in (1, 2, 3) if j != i)) == neg(axes[i - 1]) for i in (1, 2, 3)))
+check(f"2＋2 の3方向 {axes} は互いに直角", all(dot(axes[i], axes[j]) == 0 for i in range(3) for j in range(i)))
+check(f"F どうしの角度は {degrees(acos(-1 / 3)):.1f} 度で、直角ではない",
+      all(isclose(dot(F[i], F[j]) / 3, -1 / 3) for i in range(4) for j in range(i)))
+check("立方体の8頂点は F と −F の正四面体2つ", len(set(F) | {neg(f) for f in F}) == 8)
 print("すべて PASS" if ok else "FAIL あり")
 raise SystemExit(not ok)
