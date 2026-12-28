@@ -736,7 +736,7 @@ UM = 1 and XYZπ = 1 are taken as equations of the same form expressing this bip
 **Author's statement**: "UM = 1 is the relation of three: right, wrong, and unknown. Turned, it becomes the universe."
 
 **Arrangement (Claude, awaiting judgment)**
-- UM = 1 is not a relation of U and M alone but includes a third. As with UMN = 1 of 2026-11-06 (being U, nothingness M, boundary N), there is a third between the two.
+- UM = 1 is not a relation of U and M alone but includes a third. As with UMN = 1 of 2026-11-06 (being U, nothingness M, boundary N), there is a third between the two. (Note, 2026-12-28: UMN = 1 is rejected; the boundary is two membranes, UMNN = 1. See H8 in [`bpff.md`](bpff.md).)
 - Laid over right/wrong/unknown, it can be read, for example, as U = what is confirmed to be, M = what is not, boundary = unknown (not yet decided). In tonight's arrangement, force acts inside U up to the boundary, and weight is how the boundary looks from M; "unknown" sits at the position of the boundary.
 - Same form as 2026-11-05: "the greatest question of this theory is the rotation of three — right, wrong, unknown — and the answer and the unknown are in a bipolar relation"; turning it becomes the universe.
 - The accumulation of addenda in this paper (what was right, what was corrected, what remains open) is also kept as this rotation of three.
