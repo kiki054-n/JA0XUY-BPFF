@@ -176,6 +176,7 @@ JA0XUY-BPFF/
     ├── bpff_alpha_v5.py      V5 式の照合、偶然確率、108 の導出
     ├── bpff_origin_123.py   123 と境界の広さ L²、1/(14L²) の照合と弱い所
     ├── bpff_reread_beginning.py  マスごとの核融合の収支、7立体の格子線、球と平面の反転、箱の中の数
+    ├── bpff_boundary_membrane.py  境界 NN を二枚の膜として計算（反射と透過、閉じた時と開いた時）
     ├── bpff_tetra125_break.py  テトラ125で境界を破るまでの数と幾何、F の相手とつながり
     ├── bpff_sign_parity.py   符号の交互（積 (-1)^n）と半超立方体・正四面体
     ├── fp_compass_check.py   序章の数の主張（黄金比・連分数・二つの螺旋・3³+4³+5³=6³・666）
