@@ -128,7 +128,8 @@ JA0XUY-BPFF/
 ├── LICENSE
 ├── index.html            Web ページ：この指とまれ（立ち位置と視線、始まり、ここまで、とまる問い）
 ├── genesis/
-│   └── index.html        始まりを読み替える ― いつを、どこから見ているのか（2026-12-28）
+│   ├── index.html        始まりを読み替える ― いつを、どこから見ているのか（2026-12-28）
+│   └── 2026-12-29-tetra-aquarium.md  宇宙の創生 ― テトラの水槽（物語、TTT との対応、判定、わからないこと）
 ├── compass/
 │   └── index.html        立体羅針盤：事象を立方体1個の中に置くアプリ（2026-11-10）
 ├── process-guide/
@@ -177,6 +178,7 @@ JA0XUY-BPFF/
     ├── bpff_origin_123.py   123 と境界の広さ L²、1/(14L²) の照合と弱い所
     ├── bpff_reread_beginning.py  マスごとの核融合の収支、7立体の格子線、球と平面の反転、箱の中の数
     ├── bpff_boundary_membrane.py  境界 NN を二枚の膜として計算（反射と透過、閉じた時と開いた時）、4つの F の正四面体
+    ├── bpff_tetra_aquarium.py  テトラの水槽の数と幾何（三角双錐、二枚の壁、左右の手、4.39%、頂点が泡を越える）
     ├── bpff_tetra125_break.py  テトラ125で境界を破るまでの数と幾何、F の相手とつながり
     ├── bpff_sign_parity.py   符号の交互（積 (-1)^n）と半超立方体・正四面体
     ├── fp_compass_check.py   序章の数の主張（黄金比・連分数・二つの螺旋・3³+4³+5³=6³・666）
